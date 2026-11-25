@@ -29,7 +29,7 @@ export default function App() {
     <>
       <UpdatePrompt />
       {tab === 'seance' && <SeancePage />}
-      {tab === 'journal' && <JournalPage />}
+      {tab === 'journal' && <JournalPage onOpenProfile={() => change('profil')} />}
       {tab === 'profil' && <ProfilPage />}
       <TabBar active={tab} onChange={change} />
     </>

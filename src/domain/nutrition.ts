@@ -143,3 +143,36 @@ export function normalizeText(s: string): string {
     .replace(/[^a-z0-9%.,]+/g, ' ')
     .trim()
 }
+
+// ---------- Journal ----------
+
+/**
+ * Nouvelles valeurs d'une entrée dont on change le poids, par proportion des valeurs figées
+ * de l'entrée (indépendant d'une modification ultérieure de l'aliment).
+ */
+export function scaleNutrients(n: Nutrients, fromGrams: number, toGrams: number): Nutrients {
+  if (fromGrams <= 0) return { ...ZERO }
+  const f = Math.max(0, toGrams) / fromGrams
+  return { kcal: round1(n.kcal * f), protein: round1(n.protein * f), carbs: round1(n.carbs * f), fat: round1(n.fat * f) }
+}
+
+export const MEALS = [
+  { id: 'pdj', label: 'Petit-déjeuner' },
+  { id: 'dej', label: 'Déjeuner' },
+  { id: 'col', label: 'Collation' },
+  { id: 'din', label: 'Dîner' },
+] as const
+
+export type MealKey = (typeof MEALS)[number]['id']
+
+/** Totaux par repas et pour la journée. */
+export function dayTotals<T extends Nutrients & { meal: MealKey }>(entries: T[]): { byMeal: Record<MealKey, Nutrients>; total: Nutrients } {
+  const byMeal = Object.fromEntries(MEALS.map((m) => [m.id, sumNutrients(entries.filter((e) => e.meal === m.id))])) as Record<MealKey, Nutrients>
+  return { byMeal, total: sumNutrients(entries) }
+}
+
+/** Part d'un objectif atteinte (0 à 1, plafonnée à 1 pour les barres ; `over` si dépassé). */
+export function ratio(value: number, target: number): { ratio: number; over: boolean } {
+  if (target <= 0) return { ratio: 0, over: false }
+  return { ratio: Math.min(1, Math.max(0, value / target)), over: value > target }
+}

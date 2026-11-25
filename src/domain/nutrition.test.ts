@@ -83,3 +83,26 @@ describe('normalizeText', () => {
     expect(normalizeText('Fromage blanc 3 %')).toBe('fromage blanc 3 %')
   })
 })
+
+import { dayTotals, ratio, scaleNutrients } from './nutrition'
+
+describe('journal', () => {
+  it('ajuste une entrée au nouveau poids par proportion', () => {
+    expect(scaleNutrients({ kcal: 325, protein: 6.8, carbs: 70, fat: 0.8 }, 250, 125)).toEqual({ kcal: 162.5, protein: 3.4, carbs: 35, fat: 0.4 })
+    expect(scaleNutrients({ kcal: 100, protein: 1, carbs: 1, fat: 1 }, 0, 50).kcal).toBe(0)
+  })
+
+  it('totalise par repas et sur la journée', () => {
+    const e = (meal: 'pdj' | 'dej' | 'col' | 'din', kcal: number) => ({ meal, kcal, protein: 1, carbs: 2, fat: 3 })
+    const t = dayTotals([e('pdj', 300), e('dej', 600), e('dej', 150.5)])
+    expect(t.byMeal.dej).toEqual({ kcal: 750.5, protein: 2, carbs: 4, fat: 6 })
+    expect(t.byMeal.col.kcal).toBe(0)
+    expect(t.total.kcal).toBe(1050.5)
+  })
+
+  it('ratio plafonné et dépassement', () => {
+    expect(ratio(50, 200)).toEqual({ ratio: 0.25, over: false })
+    expect(ratio(250, 200)).toEqual({ ratio: 1, over: true })
+    expect(ratio(10, 0)).toEqual({ ratio: 0, over: false })
+  })
+})

@@ -57,6 +57,7 @@ export function FoodSearch({ onPick }: Props) {
       {results.some((f) => f.kcalEstimated) && (
         <p className="muted mt-2 text-xs">* kcal absentes de la table CIQUAL, calculées à partir des macros (coefficients du règlement UE 1169/2011).</p>
       )}
+      <p className="muted mt-4 text-xs">Source : Table de composition nutritionnelle des aliments Ciqual 2020, ANSES (Licence Ouverte).</p>
     </div>
   )
 }
