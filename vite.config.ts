@@ -29,6 +29,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['sw-notifications.js'],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json}'],
         // la base CIQUAL embarquée dépassera la limite par défaut (2 Mo)
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,

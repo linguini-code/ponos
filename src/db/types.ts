@@ -4,6 +4,7 @@
 
 import type { DraftExercise } from '../domain/draft'
 import type { MuscleWork } from '../domain/program'
+import type { RestTimer } from '../domain/timer'
 
 export type MealId = 'pdj' | 'dej' | 'col' | 'din'
 
@@ -72,7 +73,21 @@ export interface DraftWorkoutRecord {
   day: number
   startedAt: number
   exercises: DraftExercise[]
+  /** chrono de repos en cours (sauvegardé avec la séance : survit à la fermeture de l'app) */
+  restTimer?: RestTimer | null
 }
+
+/** Options de séance (table settings, clé `workoutOptions`). */
+export interface WorkoutOptions {
+  /** démarrer le repos automatiquement à la validation d'une série */
+  autoStartRest: boolean
+  /** garder l'écran allumé pendant la séance (Screen Wake Lock) */
+  keepAwake: boolean
+  /** son en fin de repos */
+  sound: boolean
+}
+
+export const DEFAULT_WORKOUT_OPTIONS: WorkoutOptions = { autoStartRest: true, keepAwake: true, sound: true }
 
 export type FoodSource = 'ciqual' | 'custom'
 

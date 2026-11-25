@@ -100,3 +100,23 @@ describe('fin de séance', () => {
     expect(toLoggedExercises(exercises)).toEqual([{ exerciseId: 'b', name: 'B', sets: [{ weightKg: 50, reps: 8, done: true }] }])
   })
 })
+
+import { toggleSetWithValues } from './draft'
+
+describe('toggleSetWithValues', () => {
+  const ex: DraftExercise = { exerciseId: 'b', name: 'B', sets: [{ weightKg: null, reps: null, done: false }] }
+  it('valide avec les valeurs affichées et le signale', () => {
+    const r = toggleSetWithValues(ex, 0, { weightKg: 60, reps: 8 }, false)
+    expect(r.validated).toBe(true)
+    expect(r.ex.sets[0]).toEqual({ weightKg: 60, reps: 8, done: true })
+  })
+  it('dévalider ne démarre pas de repos', () => {
+    const done = toggleSetWithValues(ex, 0, { weightKg: 60, reps: 8 }, false).ex
+    const r = toggleSetWithValues(done, 0, { weightKg: 60, reps: 8 }, false)
+    expect(r.validated).toBe(false)
+    expect(r.ex.sets[0]!.done).toBe(false)
+  })
+  it('valeurs invalides : rien ne change', () => {
+    expect(toggleSetWithValues(ex, 0, { weightKg: 60, reps: null }, false).validated).toBe(false)
+  })
+})

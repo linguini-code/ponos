@@ -74,3 +74,25 @@ describe('séance', () => {
     expect(await db.workouts.count()).toBe(0)
   })
 })
+
+import { pauseTimer, startTimer } from '../domain/timer'
+import { getWorkoutOptions, setWorkoutOption } from './options'
+import { setRestTimer } from './workouts'
+
+describe('chrono et options', () => {
+  it('le chrono est sauvegardé avec la séance', async () => {
+    await startWorkout(db, 1, T)
+    await setRestTimer(db, () => startTimer(90, T, 'barbell-bench-press'))
+    expect((await getDraft(db))!.restTimer).toMatchObject({ status: 'running', endsAt: T + 90_000 })
+    await setRestTimer(db, (t) => (t ? pauseTimer(t, T + 30_000) : t))
+    expect((await getDraft(db))!.restTimer).toMatchObject({ status: 'paused', remainingMs: 60_000 })
+    await setRestTimer(db, () => null)
+    expect((await getDraft(db))!.restTimer).toBeNull()
+  })
+
+  it('options par défaut puis modifiées', async () => {
+    expect(await getWorkoutOptions(db)).toEqual({ autoStartRest: true, keepAwake: true, sound: true })
+    await setWorkoutOption(db, 'keepAwake', false)
+    expect(await getWorkoutOptions(db)).toEqual({ autoStartRest: true, keepAwake: false, sound: true })
+  })
+})

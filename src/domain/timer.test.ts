@@ -65,3 +65,30 @@ describe('clampRestSec', () => {
     expect(clampRestSec(Number.NaN)).toBe(15)
   })
 })
+
+import { finishedRecently, parseRestInput } from './timer'
+
+describe('parseRestInput', () => {
+  it('accepte secondes et minutes:secondes', () => {
+    expect(parseRestInput('150')).toBe(150)
+    expect(parseRestInput('2:30')).toBe(150)
+    expect(parseRestInput("1'05")).toBe(65)
+    expect(parseRestInput(' 90 ')).toBe(90)
+  })
+  it('refuse le reste', () => {
+    expect(parseRestInput('')).toBeNull()
+    expect(parseRestInput('2:75')).toBeNull()
+    expect(parseRestInput('abc')).toBeNull()
+    expect(parseRestInput('1,5')).toBeNull()
+  })
+})
+
+describe('finishedRecently', () => {
+  it('vrai juste après la fin, faux longtemps après, en cours ou en pause', () => {
+    const t = startTimer(60, 0)
+    expect(finishedRecently(t, 59_000)).toBe(false)
+    expect(finishedRecently(t, 61_000)).toBe(true)
+    expect(finishedRecently(t, 60_000 + 5 * 60_000)).toBe(false)
+    expect(finishedRecently(pauseTimer(t, 10_000), 99_000)).toBe(false)
+  })
+})

@@ -97,3 +97,19 @@ export function toLoggedExercises(exercises: DraftExercise[]): LoggedExercise[] 
     }))
     .filter((e) => e.sets.length > 0)
 }
+
+/**
+ * Valide/dévalide une série avec les valeurs affichées (la dernière frappe n'est peut-être
+ * pas encore en base). `validated` = la série vient de passer à « validée » (démarre le repos).
+ */
+export function toggleSetWithValues(
+  ex: DraftExercise,
+  index: number,
+  values: Pick<DraftSet, 'weightKg' | 'reps'>,
+  bodyweight: boolean,
+): { ex: DraftExercise; validated: boolean } {
+  const cur = ex.sets[index]
+  if (!cur) return { ex, validated: false }
+  const next = toggleSetDone(cur.done ? ex : updateSet(ex, index, values), index, bodyweight)
+  return { ex: next, validated: !cur.done && next.sets[index]?.done === true }
+}

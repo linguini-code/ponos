@@ -56,3 +56,22 @@ export function clampRestSec(sec: number): number {
   if (!Number.isFinite(sec)) return 15
   return Math.min(600, Math.max(15, Math.round(sec)))
 }
+
+/** Saisie libre du repos : « 150 » (secondes), « 2:30 » ou « 2'30 » → secondes ; invalide → null. */
+export function parseRestInput(input: string): number | null {
+  const s = input.trim().replace(/\s/g, '')
+  const mmss = /^(\d{1,2})[:'’](\d{1,2})$/.exec(s)
+  if (mmss) {
+    const sec = Number(mmss[2])
+    return sec < 60 ? Number(mmss[1]) * 60 + sec : null
+  }
+  return /^\d{1,3}$/.test(s) ? Number(s) : null
+}
+
+/**
+ * Le repos vient-il de se terminer (dans la fenêtre donnée) ? Sert à ne pas faire sonner
+ * l'alerte quand on rouvre l'app longtemps après la fin du repos.
+ */
+export function finishedRecently(t: RestTimer, now: number, windowMs = 60_000): boolean {
+  return t.status === 'running' && now >= t.endsAt && now - t.endsAt <= windowMs
+}

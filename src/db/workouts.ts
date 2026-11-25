@@ -1,5 +1,6 @@
 import { createDraftExercises, toLoggedExercises, type DraftExercise } from '../domain/draft'
 import { localIsoDate } from '../domain/dates'
+import type { RestTimer } from '../domain/timer'
 import { lastPerformance, summarizeWorkout, type WorkoutSummary } from '../domain/workout'
 import { newId } from './ids'
 import { getDayExercises } from './program'
@@ -30,15 +31,22 @@ export async function getDraft(db: PonosDB): Promise<DraftWorkoutRecord | undefi
   return db.draftWorkout.get('current')
 }
 
-/** Modifie un exercice de la séance en cours et sauvegarde immédiatement. */
-export async function updateDraftExercise(db: PonosDB, index: number, fn: (ex: DraftExercise) => DraftExercise): Promise<void> {
+/** Modifie la séance en cours (lecture + écriture atomiques) et sauvegarde immédiatement. */
+export async function updateDraft(db: PonosDB, fn: (draft: DraftWorkoutRecord) => DraftWorkoutRecord): Promise<void> {
   await db.transaction('rw', db.draftWorkout, async () => {
     const draft = await db.draftWorkout.get('current')
-    const ex = draft?.exercises[index]
-    if (!draft || !ex) return
-    const exercises = draft.exercises.map((e, i) => (i === index ? fn(ex) : e))
-    await db.draftWorkout.put({ ...draft, exercises })
+    if (draft) await db.draftWorkout.put(fn(draft))
   })
+}
+
+/** Modifie un exercice de la séance en cours. */
+export async function updateDraftExercise(db: PonosDB, index: number, fn: (ex: DraftExercise) => DraftExercise): Promise<void> {
+  await updateDraft(db, (draft) => ({ ...draft, exercises: draft.exercises.map((e, i) => (i === index ? fn(e) : e)) }))
+}
+
+/** Remplace (ou arrête avec null) le chrono de repos. */
+export async function setRestTimer(db: PonosDB, fn: (t: RestTimer | null) => RestTimer | null): Promise<void> {
+  await updateDraft(db, (draft) => ({ ...draft, restTimer: fn(draft.restTimer ?? null) }))
 }
 
 export async function discardDraft(db: PonosDB): Promise<void> {

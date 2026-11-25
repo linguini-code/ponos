@@ -2,11 +2,14 @@ import { useState } from 'react'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { db } from '../../db'
 import type { ExerciseRecord } from '../../db/types'
-import { updateDraftExercise } from '../../db/workouts'
-import { addSet, applyLoad, removeLastSet, toggleSetDone, updateSet, type DraftExercise } from '../../domain/draft'
+import { setRestSec } from '../../db/program'
+import { setRestTimer, updateDraft, updateDraftExercise } from '../../db/workouts'
+import { addSet, applyLoad, removeLastSet, toggleSetWithValues, updateSet, type DraftExercise } from '../../domain/draft'
 import { formatNumber } from '../../domain/numbers'
 import { formatPrescription } from '../../domain/program'
 import { suggestLoad, type SetPerf } from '../../domain/progression'
+import { startTimer } from '../../domain/timer'
+import { RestControl } from './rest/RestControl'
 import { formatSet } from './format'
 import { SetRow } from './SetRow'
 
@@ -15,9 +18,11 @@ type Props = {
   ex: DraftExercise
   info: ExerciseRecord | undefined
   last: SetPerf[] | undefined
+  restSec: number
+  autoStartRest: boolean
 }
 
-export function ExerciseCard({ index, ex, info, last }: Props) {
+export function ExerciseCard({ index, ex, info, last, restSec, autoStartRest }: Props) {
   const [confirmRemove, setConfirmRemove] = useState(false)
   const bodyweight = info?.bodyweight ?? false
   const update = (fn: (e: DraftExercise) => DraftExercise) => updateDraftExercise(db, index, fn)
@@ -75,6 +80,15 @@ export function ExerciseCard({ index, ex, info, last }: Props) {
         </div>
       )}
 
+      {info && (
+        <RestControl
+          restSec={restSec}
+          defaultSec={info.restSec}
+          onChange={(sec) => void setRestSec(db, info.id, sec)}
+          onStart={() => void setRestTimer(db, () => startTimer(restSec, Date.now(), info.id))}
+        />
+      )}
+
       <div className="muted grid grid-cols-[2rem_1fr_1fr_3rem] gap-2 px-1 text-center text-xs font-medium uppercase">
         <span>#</span>
         <span>{bodyweight ? 'Lest kg' : 'kg'}</span>
@@ -90,10 +104,14 @@ export function ExerciseCard({ index, ex, info, last }: Props) {
             bodyweight={bodyweight}
             onChange={(patch) => void update((e) => updateSet(e, i, patch))}
             onToggle={(values) =>
-              void update((e) => {
-                const cur = e.sets[i]
+              void updateDraft(db, (draft) => {
+                const cur = draft.exercises[index]
+                if (!cur) return draft
                 // valide avec les valeurs affichées, même si la dernière frappe n'est pas encore en base
-                return toggleSetDone(cur && !cur.done ? updateSet(e, i, values) : e, i, bodyweight)
+                const r = toggleSetWithValues(cur, i, values, bodyweight)
+                const exercises = draft.exercises.map((e, k) => (k === index ? r.ex : e))
+                const restTimer = r.validated && autoStartRest ? startTimer(restSec, Date.now(), ex.exerciseId) : draft.restTimer
+                return { ...draft, exercises, restTimer }
               })
             }
           />
