@@ -29,3 +29,12 @@ export function formatClock(ms: number): string {
   const totalSec = Math.max(0, Math.ceil(ms / 1000))
   return `${Math.floor(totalSec / 60)}:${String(totalSec % 60).padStart(2, '0')}`
 }
+
+/** « jeu. 13 nov. » (ajoute l'année si elle diffère de `currentYear`). */
+export function formatDateShort(iso: string, currentYear?: number): string {
+  const [y, m, d] = iso.split('-').map(Number) as [number, number, number]
+  const date = new Date(y, m - 1, d)
+  const opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' }
+  if (currentYear !== undefined && y !== currentYear) opts.year = 'numeric'
+  return date.toLocaleDateString('fr-FR', opts)
+}

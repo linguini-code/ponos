@@ -2,6 +2,7 @@
 // Les valeurs nutritionnelles des aliments sont pour 100 g ; une entrée de journal
 // fige les valeurs calculées au moment de l'ajout.
 
+import type { DraftExercise } from '../domain/draft'
 import type { MuscleWork } from '../domain/program'
 
 export type MealId = 'pdj' | 'dej' | 'col' | 'din'
@@ -63,8 +64,14 @@ export interface WorkoutRecord {
   sourceId?: string
 }
 
-export interface DraftWorkoutRecord extends Omit<WorkoutRecord, 'endedAt' | 'sourceId'> {
+/** Séance en cours, sauvegardée à chaque modification (une seule à la fois). */
+export interface DraftWorkoutRecord {
   key: 'current'
+  id: string
+  date: IsoDate
+  day: number
+  startedAt: number
+  exercises: DraftExercise[]
 }
 
 export type FoodSource = 'ciqual' | 'custom'
