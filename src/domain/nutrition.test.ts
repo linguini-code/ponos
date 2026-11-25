@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest'
+import { computeTargets, gramsFromPortions, mifflinStJeor, normalizeText, nutrientsFor, remaining, sumNutrients, type Profile } from './nutrition'
+
+const riz = { kcal: 130, protein: 2.7, carbs: 28, fat: 0.3 } // pour 100 g
+
+describe('nutrientsFor', () => {
+  it('calcule pour un poids donné', () => {
+    expect(nutrientsFor(riz, 250)).toEqual({ kcal: 325, protein: 6.8, carbs: 70, fat: 0.8 })
+  })
+  it('0 g ou poids négatif = rien', () => {
+    expect(nutrientsFor(riz, 0)).toEqual({ kcal: 0, protein: 0, carbs: 0, fat: 0 })
+    expect(nutrientsFor(riz, -50).kcal).toBe(0)
+  })
+})
+
+describe('gramsFromPortions', () => {
+  it('convertit les portions en grammes', () => {
+    expect(gramsFromPortions(1.5, 30)).toBe(45)
+    expect(gramsFromPortions(2, 0)).toBe(0)
+  })
+})
+
+describe('totaux', () => {
+  it('additionne sans erreur d’arrondi visible', () => {
+    const t = sumNutrients([
+      { kcal: 0.1, protein: 0.1, carbs: 0.2, fat: 0 },
+      { kcal: 0.2, protein: 0.2, carbs: 0.1, fat: 0 },
+    ])
+    expect(t).toEqual({ kcal: 0.3, protein: 0.3, carbs: 0.3, fat: 0 })
+    expect(sumNutrients([])).toEqual({ kcal: 0, protein: 0, carbs: 0, fat: 0 })
+  })
+  it('reste négatif quand l’objectif est dépassé', () => {
+    expect(remaining({ kcal: 2000, protein: 140, carbs: 200, fat: 60 }, { kcal: 2100, protein: 100, carbs: 250, fat: 50 })).toEqual({
+      kcal: -100,
+      protein: 40,
+      carbs: -50,
+      fat: 10,
+    })
+  })
+})
+
+describe('objectifs', () => {
+  // profil du prototype : homme, 27 ans, 176 cm, 69 kg, activité 1,55, sèche, 2 g/kg
+  const nox: Profile = { sex: 'h', age: 27, heightCm: 176, weightKg: 69, activity: 1.55, goal: 'seche', proteinPerKg: 2 }
+
+  it('Mifflin-St Jeor homme / femme', () => {
+    expect(mifflinStJeor(nox)).toBe(1660)
+    expect(mifflinStJeor({ ...nox, sex: 'f' })).toBe(1494)
+  })
+
+  it('calcule l’objectif de sèche et les macros', () => {
+    const r = computeTargets(nox)
+    expect(r.bmr).toBe(1660)
+    expect(r.tdee).toBe(2573)
+    expect(r.target).toEqual({ kcal: 2060, protein: 138, fat: 57, carbs: 249 })
+    // les macros retombent sur les calories à quelques kcal près
+    const { protein, carbs, fat } = r.target
+    expect(Math.abs(protein * 4 + carbs * 4 + fat * 9 - r.target.kcal)).toBeLessThanOrEqual(10)
+    expect(r.explanation).toHaveLength(6)
+  })
+
+  it('maintien et prise de masse', () => {
+    expect(computeTargets({ ...nox, goal: 'maintien' }).target.kcal).toBe(2570)
+    expect(computeTargets({ ...nox, goal: 'prise' }).target.kcal).toBe(2830)
+  })
+
+  it('respecte un objectif imposé à la main', () => {
+    const r = computeTargets({ ...nox, kcalOverride: 2200 })
+    expect(r.overridden).toBe(true)
+    expect(r.goalKcal).toBe(2060)
+    expect(r.target.kcal).toBe(2200)
+  })
+
+  it('jamais de glucides négatifs', () => {
+    expect(computeTargets({ ...nox, kcalOverride: 600, proteinPerKg: 3 }).target.carbs).toBe(0)
+  })
+})
+
+describe('normalizeText', () => {
+  it('retire accents et ligatures', () => {
+    expect(normalizeText('Œufs brouillés')).toBe('oeufs brouilles')
+    expect(normalizeText("  Crème fraîche  d'Isigny ")).toBe('creme fraiche d isigny')
+    expect(normalizeText('Fromage blanc 3 %')).toBe('fromage blanc 3 %')
+  })
+})
