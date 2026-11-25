@@ -105,6 +105,10 @@ export interface FoodRecord {
   portionG?: number
   portionLabel?: string
   ciqualCode?: string
+  /** groupe CIQUAL (ex. « 04 » viandes, œufs, poissons) */
+  ciqualGroup?: string
+  /** kcal estimées à partir des macros (absentes de la table officielle) */
+  kcalEstimated?: boolean
   /** 1 = favori (booléen indexable) */
   favorite: 0 | 1
   lastUsedAt: number
