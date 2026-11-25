@@ -1,0 +1,1462 @@
+{
+  "_meta": {
+    "source": "Gym training 03/11/2026 (programme de Nox, 6 jours)",
+    "volume_rules": {
+      "principal": 1,
+      "secondaire": 0.5,
+      "aggregation": "Pour le volume par MUSCLE, chaque série compte une seule fois par muscle avec le rôle le plus élevé parmi ses portions (on n'additionne pas les portions d'un même muscle). Pour le détail par PORTION, chaque portion listée reçoit la série selon son rôle."
+    },
+    "fields": {
+      "depth": "superficiel | profond (muscle situé sous un autre muscle)",
+      "position": "position où l'exercice charge le plus le muscle : étiré | raccourci | mi-course",
+      "restSec": "temps de repos par défaut ; la valeur choisie par l'utilisateur est mémorisée par exercice et remplace celle-ci",
+      "incrementKg": "incrément proposé quand le haut de la fourchette est atteint sur toutes les séries (0 = pas de suggestion)",
+      "bodyweight": "exercice au poids du corps, charge additionnelle facultative"
+    },
+    "weekly_target_sets": {
+      "min": 10,
+      "max": 20,
+      "note": "repères indicatifs par groupe principal et par semaine"
+    }
+  },
+  "days": [
+    {
+      "day": 1,
+      "name": "Push A",
+      "focus": "Lourd · pecs plats & bas",
+      "exercises": [
+        {
+          "id": "barbell-bench-press",
+          "name": "Barbell Bench Press",
+          "target": "Mid chest, heavy",
+          "sets": 4,
+          "repsMin": 5,
+          "repsMax": 8,
+          "perSide": null,
+          "restSec": 150,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Pectoraux",
+              "muscle": "Grand pectoral",
+              "portion": "Faisceau sternal (milieu)",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Antérieur",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chefs latéral et médial",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "chest-dips-lean-forward",
+          "name": "Chest Dips (lean forward)",
+          "target": "Lower chest",
+          "sets": 3,
+          "repsMin": 8,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 120,
+          "incrementKg": 2.5,
+          "bodyweight": true,
+          "muscles": [
+            {
+              "group": "Pectoraux",
+              "muscle": "Grand pectoral",
+              "portion": "Faisceau abdominal (bas)",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Tous les chefs",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Antérieur",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "étiré"
+            }
+          ]
+        },
+        {
+          "id": "barbell-overhead-press",
+          "name": "Barbell Overhead Press",
+          "target": "Front delts",
+          "sets": 3,
+          "repsMin": 6,
+          "repsMax": 8,
+          "perSide": null,
+          "restSec": 150,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Antérieur",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Latéral",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Tous les chefs",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "cable-lateral-raise",
+          "name": "Cable Lateral Raise",
+          "target": "Side delts",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Latéral",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            }
+          ]
+        },
+        {
+          "id": "reverse-pec-deck",
+          "name": "Reverse Pec Deck",
+          "target": "Rear delts",
+          "sets": 3,
+          "repsMin": 15,
+          "repsMax": 20,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Postérieur",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Trapèze",
+              "portion": "Moyen",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Rhomboïdes",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "raccourci"
+            }
+          ]
+        },
+        {
+          "id": "overhead-cable-extension",
+          "name": "Overhead Cable Extension",
+          "target": "Triceps long head (stretched)",
+          "sets": 3,
+          "repsMin": 10,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 75,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef long",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            }
+          ]
+        },
+        {
+          "id": "rope-pushdown",
+          "name": "Rope Pushdown",
+          "target": "Triceps lateral head",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef latéral",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef médial",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "raccourci"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "name": "Pull A",
+      "focus": "Largeur · tirage vertical",
+      "exercises": [
+        {
+          "id": "weighted-pull-ups",
+          "name": "Weighted Pull-Ups",
+          "target": "Lats (width)",
+          "sets": 4,
+          "repsMin": 6,
+          "repsMax": 8,
+          "perSide": null,
+          "restSec": 150,
+          "incrementKg": 2.5,
+          "bodyweight": true,
+          "muscles": [
+            {
+              "group": "Dos",
+              "muscle": "Grand dorsal",
+              "portion": "—",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Grand rond",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Biceps",
+              "portion": "Deux chefs",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Brachial",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "chest-supported-t-bar-row-wide-grip",
+          "name": "Chest-Supported T-Bar Row (wide grip)",
+          "target": "Upper back, rear delts",
+          "sets": 3,
+          "repsMin": 8,
+          "repsMax": 10,
+          "perSide": null,
+          "restSec": 120,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Dos",
+              "muscle": "Trapèze",
+              "portion": "Moyen et inférieur",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Rhomboïdes",
+              "portion": "—",
+              "role": "principal",
+              "depth": "profond",
+              "position": "raccourci"
+            },
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Postérieur",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Grand dorsal",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Biceps",
+              "portion": "Deux chefs",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "straight-arm-cable-pulldown",
+          "name": "Straight-Arm Cable Pulldown",
+          "target": "Lat isolation",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Dos",
+              "muscle": "Grand dorsal",
+              "portion": "—",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Grand rond",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef long",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "barbell-curl",
+          "name": "Barbell Curl",
+          "target": "Biceps, heavy",
+          "sets": 3,
+          "repsMin": 8,
+          "repsMax": 10,
+          "perSide": null,
+          "restSec": 90,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Biceps",
+              "portion": "Deux chefs",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Brachial",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Brachio-radial",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "incline-dumbbell-curl",
+          "name": "Incline Dumbbell Curl",
+          "target": "Biceps long head (stretched)",
+          "sets": 3,
+          "repsMin": 10,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 75,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Biceps",
+              "portion": "Chef long",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Brachial",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "étiré"
+            }
+          ]
+        },
+        {
+          "id": "barbell-wrist-curl",
+          "name": "Barbell Wrist Curl",
+          "target": "Forearm flexors",
+          "sets": 3,
+          "repsMin": 15,
+          "repsMax": 20,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Avant-bras",
+              "portion": "Fléchisseurs du poignet",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "hanging-leg-raise",
+          "name": "Hanging Leg Raise",
+          "target": "Lower abs",
+          "sets": 3,
+          "repsMin": 10,
+          "repsMax": 15,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 0,
+          "bodyweight": true,
+          "muscles": [
+            {
+              "group": "Tronc",
+              "muscle": "Grand droit de l'abdomen",
+              "portion": "Partie basse",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Tronc",
+              "muscle": "Fléchisseurs de hanche",
+              "portion": "Psoas-iliaque",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "raccourci"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "name": "Legs A",
+      "focus": "Polyarticulaires lourds",
+      "exercises": [
+        {
+          "id": "back-squat",
+          "name": "Back Squat",
+          "target": "Quads, glutes",
+          "sets": 4,
+          "repsMin": 5,
+          "repsMax": 8,
+          "perSide": null,
+          "restSec": 180,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Quadriceps",
+              "portion": "Vastes latéral et médial",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Quadriceps",
+              "portion": "Vaste intermédiaire",
+              "role": "principal",
+              "depth": "profond",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Fessiers",
+              "portion": "Grand fessier",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Adducteurs",
+              "portion": "Grand adducteur",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "étiré"
+            },
+            {
+              "group": "Tronc",
+              "muscle": "Érecteurs du rachis",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "bulgarian-split-squat",
+          "name": "Bulgarian Split Squat",
+          "target": "Quads, glutes (one leg at a time)",
+          "sets": 3,
+          "repsMin": 8,
+          "repsMax": 10,
+          "perSide": "/jambe",
+          "restSec": 90,
+          "incrementKg": 2,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Quadriceps",
+              "portion": "Vastes",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Fessiers",
+              "portion": "Grand fessier",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Fessiers",
+              "portion": "Moyen fessier",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Adducteurs",
+              "portion": "Grand adducteur",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "étiré"
+            }
+          ]
+        },
+        {
+          "id": "romanian-deadlift",
+          "name": "Romanian Deadlift",
+          "target": "Hamstrings (hip hinge, stretched)",
+          "sets": 3,
+          "repsMin": 8,
+          "repsMax": 10,
+          "perSide": null,
+          "restSec": 120,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Ischio-jambiers",
+              "portion": "Fonction hanche (semi-tendineux, semi-membraneux, biceps fémoral long)",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Fessiers",
+              "portion": "Grand fessier",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Adducteurs",
+              "portion": "Grand adducteur",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "étiré"
+            },
+            {
+              "group": "Tronc",
+              "muscle": "Érecteurs du rachis",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "seated-leg-curl",
+          "name": "Seated Leg Curl",
+          "target": "Hamstrings (knee flexion)",
+          "sets": 3,
+          "repsMin": 10,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 75,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Ischio-jambiers",
+              "portion": "Fonction genou (dont biceps fémoral court)",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Mollets",
+              "portion": "Gastrocnémien",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "standing-calf-raise",
+          "name": "Standing Calf Raise",
+          "target": "Gastrocnemius",
+          "sets": 4,
+          "repsMin": 10,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Mollets",
+              "portion": "Gastrocnémien",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Mollets",
+              "portion": "Soléaire",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "étiré"
+            }
+          ]
+        },
+        {
+          "id": "cable-woodchopper",
+          "name": "Cable Woodchopper",
+          "target": "Obliques, rotation",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 12,
+          "perSide": "/côté",
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Tronc",
+              "muscle": "Obliques",
+              "portion": "Oblique externe",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Tronc",
+              "muscle": "Obliques",
+              "portion": "Oblique interne",
+              "role": "principal",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Tronc",
+              "muscle": "Transverse de l'abdomen",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "name": "Push B",
+      "focus": "Haut des pecs · étirement & isolation",
+      "exercises": [
+        {
+          "id": "incline-dumbbell-press-30",
+          "name": "Incline Dumbbell Press (30°)",
+          "target": "Upper chest, full range",
+          "sets": 4,
+          "repsMin": 8,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 120,
+          "incrementKg": 2,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Pectoraux",
+              "muscle": "Grand pectoral",
+              "portion": "Faisceau claviculaire (haut)",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Antérieur",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Tous les chefs",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "low-to-high-cable-fly",
+          "name": "Low-to-High Cable Fly",
+          "target": "Upper chest isolation",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Pectoraux",
+              "muscle": "Grand pectoral",
+              "portion": "Faisceau claviculaire (haut)",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Antérieur",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            }
+          ]
+        },
+        {
+          "id": "cable-front-raise",
+          "name": "Cable Front Raise",
+          "target": "Front delts",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Antérieur",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Pectoraux",
+              "muscle": "Grand pectoral",
+              "portion": "Faisceau claviculaire (haut)",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "seated-dumbbell-lateral-raise",
+          "name": "Seated Dumbbell Lateral Raise",
+          "target": "Side delts",
+          "sets": 4,
+          "repsMin": 12,
+          "repsMax": 20,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Latéral",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Trapèze",
+              "portion": "Supérieur",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            }
+          ]
+        },
+        {
+          "id": "cable-rear-delt-fly-crossover",
+          "name": "Cable Rear Delt Fly (crossover)",
+          "target": "Rear delts",
+          "sets": 3,
+          "repsMin": 15,
+          "repsMax": 20,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Postérieur",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Trapèze",
+              "portion": "Moyen",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Rhomboïdes",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "raccourci"
+            }
+          ]
+        },
+        {
+          "id": "ez-bar-skull-crusher",
+          "name": "EZ-Bar Skull Crusher",
+          "target": "Triceps, all heads, heavy",
+          "sets": 3,
+          "repsMin": 8,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 90,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef long",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef latéral",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef médial",
+              "role": "principal",
+              "depth": "profond",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "single-arm-cable-kickback",
+          "name": "Single-Arm Cable Kickback",
+          "target": "Triceps (fully shortened)",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "perSide": "/bras",
+          "restSec": 60,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef latéral",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef médial",
+              "role": "principal",
+              "depth": "profond",
+              "position": "raccourci"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Triceps",
+              "portion": "Chef long",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "name": "Pull B",
+      "focus": "Épaisseur · tirage horizontal",
+      "exercises": [
+        {
+          "id": "pendlay-row",
+          "name": "Pendlay Row",
+          "target": "Mid-back thickness, heavy",
+          "sets": 4,
+          "repsMin": 6,
+          "repsMax": 8,
+          "perSide": null,
+          "restSec": 150,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Dos",
+              "muscle": "Trapèze",
+              "portion": "Moyen",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Rhomboïdes",
+              "portion": "—",
+              "role": "principal",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Grand dorsal",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Postérieur",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Tronc",
+              "muscle": "Érecteurs du rachis",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "neutral-grip-lat-pulldown",
+          "name": "Neutral-Grip Lat Pulldown",
+          "target": "Lats (different grip)",
+          "sets": 3,
+          "repsMin": 10,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 90,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Dos",
+              "muscle": "Grand dorsal",
+              "portion": "—",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Grand rond",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Brachial",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Biceps",
+              "portion": "Deux chefs",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "single-arm-dumbbell-row",
+          "name": "Single-Arm Dumbbell Row",
+          "target": "Lats (one side at a time, stretched)",
+          "sets": 3,
+          "repsMin": 8,
+          "repsMax": 12,
+          "perSide": "/bras",
+          "restSec": 90,
+          "incrementKg": 2,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Dos",
+              "muscle": "Grand dorsal",
+              "portion": "—",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Trapèze",
+              "portion": "Moyen",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Rhomboïdes",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "raccourci"
+            },
+            {
+              "group": "Épaules",
+              "muscle": "Deltoïde",
+              "portion": "Postérieur",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Biceps",
+              "portion": "Deux chefs",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "hammer-curl",
+          "name": "Hammer Curl",
+          "target": "Brachialis, forearm",
+          "sets": 3,
+          "repsMin": 10,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 75,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Brachial",
+              "portion": "—",
+              "role": "principal",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Brachio-radial",
+              "portion": "—",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Biceps",
+              "portion": "Deux chefs",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "preacher-curl",
+          "name": "Preacher Curl",
+          "target": "Biceps short head (shortened)",
+          "sets": 3,
+          "repsMin": 10,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 75,
+          "incrementKg": 1,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Bras",
+              "muscle": "Biceps",
+              "portion": "Chef court",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Bras",
+              "muscle": "Brachial",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "dumbbell-shrug",
+          "name": "Dumbbell Shrug",
+          "target": "Upper traps",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 2,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Dos",
+              "muscle": "Trapèze",
+              "portion": "Supérieur",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            }
+          ]
+        },
+        {
+          "id": "ab-wheel-rollout",
+          "name": "Ab Wheel Rollout",
+          "target": "Core (resisting arching)",
+          "sets": 3,
+          "repsMin": 8,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 0,
+          "bodyweight": true,
+          "muscles": [
+            {
+              "group": "Tronc",
+              "muscle": "Grand droit de l'abdomen",
+              "portion": "Ensemble",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "étiré"
+            },
+            {
+              "group": "Tronc",
+              "muscle": "Transverse de l'abdomen",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Tronc",
+              "muscle": "Obliques",
+              "portion": "Externe et interne",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            },
+            {
+              "group": "Dos",
+              "muscle": "Grand dorsal",
+              "portion": "—",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "étiré"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "name": "Legs B",
+      "focus": "Isolation",
+      "exercises": [
+        {
+          "id": "leg-extension",
+          "name": "Leg Extension",
+          "target": "Quads, especially rectus femoris",
+          "sets": 3,
+          "repsMin": 12,
+          "repsMax": 15,
+          "perSide": null,
+          "restSec": 75,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Quadriceps",
+              "portion": "Droit fémoral",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Quadriceps",
+              "portion": "Vastes latéral et médial",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Quadriceps",
+              "portion": "Vaste intermédiaire",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "raccourci"
+            }
+          ]
+        },
+        {
+          "id": "barbell-hip-thrust",
+          "name": "Barbell Hip Thrust",
+          "target": "Glutes (shortened position)",
+          "sets": 3,
+          "repsMin": 10,
+          "repsMax": 12,
+          "perSide": null,
+          "restSec": 90,
+          "incrementKg": 5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Fessiers",
+              "portion": "Grand fessier",
+              "role": "principal",
+              "depth": "superficiel",
+              "position": "raccourci"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Ischio-jambiers",
+              "portion": "Fonction hanche",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "raccourci"
+            }
+          ]
+        },
+        {
+          "id": "seated-calf-raise",
+          "name": "Seated Calf Raise",
+          "target": "Soleus (knee bent)",
+          "sets": 4,
+          "repsMin": 12,
+          "repsMax": 20,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Mollets",
+              "portion": "Soléaire",
+              "role": "principal",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Mollets",
+              "portion": "Gastrocnémien",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        },
+        {
+          "id": "hip-abduction-machine",
+          "name": "Hip Abduction Machine",
+          "target": "Glute medius, abductors",
+          "sets": 3,
+          "repsMin": 15,
+          "repsMax": 20,
+          "perSide": null,
+          "restSec": 60,
+          "incrementKg": 2.5,
+          "bodyweight": false,
+          "muscles": [
+            {
+              "group": "Jambes",
+              "muscle": "Fessiers",
+              "portion": "Moyen fessier",
+              "role": "principal",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Fessiers",
+              "portion": "Petit fessier",
+              "role": "secondaire",
+              "depth": "profond",
+              "position": "mi-course"
+            },
+            {
+              "group": "Jambes",
+              "muscle": "Fessiers",
+              "portion": "Tenseur du fascia lata",
+              "role": "secondaire",
+              "depth": "superficiel",
+              "position": "mi-course"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
