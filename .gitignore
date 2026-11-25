@@ -7,3 +7,6 @@ coverage/
 
 # Données personnelles (export du prototype)
 export_prototype.json
+
+# Sauvegardes exportées depuis l'app (données personnelles)
+ponos-sauvegarde-*.json
