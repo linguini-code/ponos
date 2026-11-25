@@ -6,9 +6,9 @@ export const TABS: { id: TabId; label: string; icon: string }[] = [
   { id: 'profil', label: 'Profil', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0' },
 ]
 
-type Props = { active: TabId; onChange: (id: TabId) => void }
+type Props = { active: TabId; onChange: (id: TabId) => void; badges?: Partial<Record<TabId, string>> }
 
-export function TabBar({ active, onChange }: Props) {
+export function TabBar({ active, onChange, badges }: Props) {
   return (
     <nav
       className="fixed inset-x-0 bottom-0 z-20 border-t border-stone-200 bg-stone-50/95 backdrop-blur dark:border-stone-800 dark:bg-stone-950/95"
@@ -27,10 +27,14 @@ export function TabBar({ active, onChange }: Props) {
                   selected ? 'text-accent-strong dark:text-accent' : 'text-stone-500 dark:text-stone-400'
                 }`}
               >
+                <span className="relative">
+                  {badges?.[t.id] && <span className="absolute -right-1 -top-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-stone-50 dark:ring-stone-950" title={badges[t.id]} />}
                 <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                   <path d={t.icon} />
                 </svg>
+                </span>
                 {t.label}
+                {badges?.[t.id] && <span className="sr-only"> ({badges[t.id]})</span>}
               </button>
             </li>
           )

@@ -3,27 +3,37 @@ import { useState } from 'react'
 import { Page } from '../../components/Page'
 import { db } from '../../db'
 import { recentBodyweights } from '../../db/bodyweight'
+import { hasUserData, lastBackupAt } from '../../db/backup'
+import { isBackupDue } from '../../db/backupFormat'
 import { getProfile } from '../../db/profile'
 import { BodyweightCard } from './BodyweightCard'
 import { CustomFoodsSheet } from './CustomFoodsSheet'
+import { DataCard } from './DataCard'
 import { ProfileForm } from './ProfileForm'
 
 export function ProfilPage() {
   const [foodsOpen, setFoodsOpen] = useState(false)
   const data = useLiveQuery(async () => {
-    const [profile, weights, customCount] = await Promise.all([getProfile(db), recentBodyweights(db, 7), db.foods.where('source').equals('custom').count()])
-    return { profile: profile ?? null, weights, customCount }
+    const [profile, weights, customCount, last, hasData] = await Promise.all([
+      getProfile(db),
+      recentBodyweights(db, 7),
+      db.foods.where('source').equals('custom').count(),
+      lastBackupAt(db),
+      hasUserData(db),
+    ])
+    return { profile: profile ?? null, weights, customCount, backupDue: isBackupDue(last, Date.now(), hasData) }
   })
 
   if (!data) return <Page title="Profil">{null}</Page>
 
   return (
     <Page title="Profil">
-      <div className="space-y-4">
+      <div className="flex flex-col gap-4">
         <section className="card">
           <h2 className="mb-1 text-lg font-semibold">Objectifs nutritionnels</h2>
           <p className="muted mb-4 text-sm">Calcul initial par la formule de Mifflin-St Jeor. Le détail du calcul s'affiche ci-dessous.</p>
-          <ProfileForm profile={data.profile ?? undefined} lastWeight={data.weights[0]} />
+          {/* recréé si le profil change ailleurs (import, restauration) */}
+          <ProfileForm key={JSON.stringify(data.profile)} profile={data.profile ?? undefined} lastWeight={data.weights[0]} />
         </section>
 
         <BodyweightCard recent={data.weights} />
@@ -40,7 +50,11 @@ export function ProfilPage() {
           </svg>
         </button>
 
-        <p className="muted text-sm">Sauvegarde et import des données : étape suivante.</p>
+        {/* toujours au même endroit dans l'arbre (sinon l'écran d'import ouvert se fermerait) ;
+            remonté visuellement en tête quand une sauvegarde est due */}
+        <div className={data.backupDue ? 'order-first' : ''}>
+          <DataCard />
+        </div>
       </div>
       {foodsOpen && <CustomFoodsSheet onClose={() => setFoodsOpen(false)} />}
     </Page>
