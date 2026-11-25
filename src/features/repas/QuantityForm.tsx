@@ -20,8 +20,10 @@ const QUICK_GRAMS = [50, 100, 150, 200, 250]
 /** Saisie de la quantité (g ou portions) avec aperçu des valeurs, choix du repas. */
 export function QuantityForm({ per100, initialGrams, portionG, portionLabel, meal: initialMeal, submitLabel, onSubmit, onDelete, note }: Props) {
   const hasPortion = !!portionG && portionG > 0
-  const [unit, setUnit] = useState<'g' | 'portion'>('g')
-  const [text, setText] = useState(formatNumber(initialGrams))
+  // un aliment avec portion démarre sur « 1 portion » quand la quantité initiale est la portion
+  const startInPortions = hasPortion && initialGrams === portionG
+  const [unit, setUnit] = useState<'g' | 'portion'>(startInPortions ? 'portion' : 'g')
+  const [text, setText] = useState(startInPortions ? '1' : formatNumber(initialGrams))
   const [meal, setMeal] = useState<MealKey>(initialMeal)
 
   const value = parseDecimal(text)

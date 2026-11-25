@@ -3,13 +3,16 @@ import { useState } from 'react'
 import { Page } from '../../components/Page'
 import { Sheet } from '../../components/Sheet'
 import { db } from '../../db'
+import { createCustomFood } from '../../db/foods'
 import { addEntry, copyMealFromPreviousDay, deleteEntry, getDayEntries, moveEntry, updateEntryGrams } from '../../db/diary'
 import { getTargets } from '../../db/profile'
 import type { DiaryEntryRecord, FoodRecord } from '../../db/types'
 import { addDays, formatDateShort, localIsoDate } from '../../domain/dates'
 import { formatNumber } from '../../domain/numbers'
 import { dayTotals, MEALS, scaleNutrients, type MealKey } from '../../domain/nutrition'
+import { CustomFoodForm } from './CustomFoodForm'
 import { DaySummary } from './DaySummary'
+import { FavoriteButton } from './FavoriteButton'
 import { FoodSearch } from './FoodSearch'
 import { MealCard } from './MealCard'
 import { QuantityForm } from './QuantityForm'
@@ -18,6 +21,7 @@ type Overlay =
   | { kind: 'search'; meal: MealKey }
   | { kind: 'quantity'; meal: MealKey; food: FoodRecord }
   | { kind: 'edit'; entry: DiaryEntryRecord }
+  | { kind: 'create'; meal: MealKey; name: string }
   | null
 
 function dateLabel(date: string, today: string): string {
@@ -82,12 +86,31 @@ export function JournalPage({ onOpenProfile }: { onOpenProfile: () => void }) {
 
       {overlay?.kind === 'search' && (
         <Sheet title={`Ajouter · ${MEALS.find((m) => m.id === overlay.meal)!.label}`} onClose={close}>
-          <FoodSearch onPick={(food) => setOverlay({ kind: 'quantity', meal: overlay.meal, food })} />
+          <FoodSearch
+            onPick={(food) => setOverlay({ kind: 'quantity', meal: overlay.meal, food })}
+            onCreate={(name) => setOverlay({ kind: 'create', meal: overlay.meal, name })}
+          />
+        </Sheet>
+      )}
+
+      {overlay?.kind === 'create' && (
+        <Sheet title="Nouvel aliment" onClose={() => setOverlay({ kind: 'search', meal: overlay.meal })}>
+          <CustomFoodForm
+            initial={{ name: overlay.name }}
+            submitLabel="Créer et choisir la quantité"
+            onSubmit={async (input) => {
+              const food = await createCustomFood(db, input)
+              setOverlay({ kind: 'quantity', meal: overlay.meal, food })
+            }}
+          />
         </Sheet>
       )}
 
       {overlay?.kind === 'quantity' && (
         <Sheet title={overlay.food.name} onClose={() => setOverlay({ kind: 'search', meal: overlay.meal })}>
+          <div className="mb-3">
+            <FavoriteButton foodId={overlay.food.id} />
+          </div>
           <p className="muted mb-3 text-sm tabular-nums">
             Pour 100 g : {Math.round(overlay.food.kcal)} kcal{overlay.food.kcalEstimated ? '*' : ''} · P {formatNumber(overlay.food.protein)} · G {formatNumber(overlay.food.carbs)} · L{' '}
             {formatNumber(overlay.food.fat)}

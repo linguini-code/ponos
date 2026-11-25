@@ -5,10 +5,10 @@ import type { FoodRecord } from '../../db/types'
 import { searchFoods } from '../../domain/foodSearch'
 import { formatNumber } from '../../domain/numbers'
 
-type Props = { onPick?: (food: FoodRecord) => void }
+type Props = { onPick?: (food: FoodRecord) => void; onCreate?: (name: string) => void }
 
 /** Recherche dans la base d'aliments (CIQUAL + aliments perso), utilisable hors ligne. */
-export function FoodSearch({ onPick }: Props) {
+export function FoodSearch({ onPick, onCreate }: Props) {
   const [query, setQuery] = useState('')
   const deferred = useDeferredValue(query)
   const foods = useLiveQuery(() => db.foods.toArray())
@@ -29,6 +29,11 @@ export function FoodSearch({ onPick }: Props) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
+      {onCreate && (
+        <button type="button" className="btn-secondary mb-3 w-full text-sm" onClick={() => onCreate(query.trim())}>
+          + Créer un aliment{query.trim() ? ` « ${query.trim()} »` : ''}
+        </button>
+      )}
       {foods && results.length === 0 && (
         <p className="muted text-sm">{deferred.trim() ? 'Aucun aliment trouvé.' : 'Tes favoris et aliments récents apparaîtront ici.'}</p>
       )}
