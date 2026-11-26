@@ -5,7 +5,7 @@ import { saveProfile } from '../../db/profile'
 import type { BodyweightRecord } from '../../db/types'
 import { formatDateShort } from '../../domain/dates'
 import { formatNumber, parseDecimal, parseInteger } from '../../domain/numbers'
-import { ACTIVITY_LEVELS, computeTargets, GOAL_ADJUSTMENT, type Goal, type Profile, type Sex } from '../../domain/nutrition'
+import { computeTargets, GOAL_ADJUSTMENT, type Goal, type Profile, type Sex } from '../../domain/nutrition'
 import { hasErrors, validateProfile } from '../../domain/validation'
 
 type Props = { profile: Profile | undefined; lastWeight: BodyweightRecord | undefined }
@@ -36,7 +36,6 @@ const str = (n: number | undefined, d = 1) => (n === undefined ? '' : formatNumb
 export function ProfileForm({ profile, lastWeight }: Props) {
   const [sex, setSex] = useState<Sex | undefined>(profile?.sex)
   const [goal, setGoal] = useState<Goal | undefined>(profile?.goal)
-  const [activity, setActivity] = useState<number | undefined>(profile?.activity)
   const [t, setT] = useState({
     age: profile ? String(profile.age) : '',
     heightCm: str(profile?.heightCm),
@@ -50,7 +49,6 @@ export function ProfileForm({ profile, lastWeight }: Props) {
   const draft: Partial<Profile> = {
     sex,
     goal,
-    activity,
     age: parseInteger(t.age) ?? undefined,
     heightCm: parseDecimal(t.heightCm) ?? undefined,
     weightKg: parseDecimal(t.weightKg) ?? undefined,
@@ -94,25 +92,10 @@ export function ProfileForm({ profile, lastWeight }: Props) {
           Utiliser la dernière pesée : {formatNumber(lastWeight.kg)} kg ({formatDateShort(lastWeight.date)})
         </button>
       )}
-      <div>
-        <label htmlFor="activity" className="mb-1 block text-sm font-medium">
-          Niveau d'activité
-        </label>
-        <select
-          id="activity"
-          className={`field text-left ${shown.activity ? 'border-red-500' : ''}`}
-          value={activity ?? ''}
-          onChange={(e) => touch(setActivity)(e.target.value ? Number(e.target.value) : undefined)}
-        >
-          <option value="">Choisir…</option>
-          {ACTIVITY_LEVELS.map((a) => (
-            <option key={a.factor} value={a.factor}>
-              {a.label} — × {formatNumber(a.factor, 3)}
-            </option>
-          ))}
-        </select>
-        {shown.activity && <p className="mt-1 text-xs text-red-600">{shown.activity}</p>}
-      </div>
+      <p className="muted rounded-xl bg-stone-100 p-3 text-sm dark:bg-stone-800/60">
+        Plus de niveau d'activité fixe : la dépense est calculée <strong>chaque jour</strong> au journal, à partir d'une base sédentaire (métabolisme × 1,2), de
+        tes pas et de tes séances.
+      </p>
       <Segmented
         label="Objectif"
         value={goal}
@@ -127,6 +110,7 @@ export function ProfileForm({ profile, lastWeight }: Props) {
 
       {preview && (
         <section className="rounded-xl bg-stone-100 p-3 text-sm dark:bg-stone-800/60" aria-label="Calcul de l'objectif">
+          <p className="muted mb-1 text-xs">Exemple : jour sans pas ni séance (le minimum)</p>
           <p className="mb-2 text-base font-semibold tabular-nums">
             {preview.target.kcal} kcal · P {preview.target.protein} g · G {preview.target.carbs} g · L {preview.target.fat} g
           </p>

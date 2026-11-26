@@ -11,7 +11,6 @@ export function validateProfile(p: Partial<Profile>): Errors<keyof Profile> {
   if (!between(p.age, 14, 100)) e.age = 'Âge entre 14 et 100 ans.'
   if (!between(p.heightCm, 120, 230)) e.heightCm = 'Taille entre 120 et 230 cm.'
   if (!between(p.weightKg, 35, 250)) e.weightKg = 'Poids entre 35 et 250 kg.'
-  if (!between(p.activity, 1.2, 1.9)) e.activity = "Choisis un niveau d'activité."
   if (p.goal !== 'seche' && p.goal !== 'maintien' && p.goal !== 'prise') e.goal = 'Choisis un objectif.'
   if (!between(p.proteinPerKg, 0.8, 3.5)) e.proteinPerKg = 'Entre 0,8 et 3,5 g/kg.'
   if (p.kcalOverride !== undefined && p.kcalOverride !== 0 && !between(p.kcalOverride, 1000, 6000)) e.kcalOverride = 'Entre 1 000 et 6 000 kcal, ou vide.'

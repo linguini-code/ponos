@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
+import { formatThousands as fmt } from '../../domain/numbers'
 import type { TargetBreakdown } from '../../domain/nutrition'
 import { ratio, type Nutrients } from '../../domain/nutrition'
 import { formatNumber, formatThousands } from '../../domain/numbers'
 
-type Props = { total: Nutrients; targets: TargetBreakdown | undefined; onSetupProfile: () => void }
+type Props = { total: Nutrients; targets: TargetBreakdown | undefined; onSetupProfile: () => void; children?: ReactNode }
 
 function Bar({ value, target }: { value: number; target: number }) {
   const r = ratio(value, target)
@@ -13,7 +15,7 @@ function Bar({ value, target }: { value: number; target: number }) {
   )
 }
 
-export function DaySummary({ total, targets, onSetupProfile }: Props) {
+export function DaySummary({ total, targets, onSetupProfile, children }: Props) {
   if (!targets) {
     return (
       <section className="card">
@@ -26,6 +28,7 @@ export function DaySummary({ total, targets, onSetupProfile }: Props) {
         <button type="button" className="btn-secondary w-full text-sm" onClick={onSetupProfile}>
           Remplir le profil pour avoir des objectifs
         </button>
+        {children}
       </section>
     )
   }
@@ -60,6 +63,21 @@ export function DaySummary({ total, targets, onSetupProfile }: Props) {
           </div>
         ))}
       </div>
+      {children}
+      <details className="mt-3 text-sm">
+        <summary className="muted min-h-11 cursor-pointer content-center">
+          Dépense du jour : {fmt(targets.tdee)} kcal
+          <span className="tabular-nums">
+            {' '}
+            (base {fmt(targets.base)} + pas {fmt(targets.stepsKcal)} + séance {fmt(targets.workoutKcal)})
+          </span>
+        </summary>
+        <ol className="muted list-decimal space-y-0.5 pl-5 text-xs">
+          {targets.explanation.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ol>
+      </details>
     </section>
   )
 }

@@ -89,3 +89,36 @@ describe('newId', () => {
     expect(newId()).not.toBe(a)
   })
 })
+
+import { Dexie } from 'dexie'
+
+describe('migration v1 → v2', () => {
+  it('garde les données existantes et ajoute la table des pas', async () => {
+    const name = `test-${newId()}`
+    // base telle qu'elle existait en v1 (schéma d'origine)
+    const v1 = new Dexie(name)
+    v1.version(1).stores({
+      programDays: 'day',
+      exercises: 'id, day',
+      exerciseSettings: 'exerciseId',
+      workouts: 'id, date, day, startedAt, sourceId',
+      draftWorkout: 'key',
+      foods: 'id, source, nameNorm, favorite, lastUsedAt, ciqualCode',
+      diaryEntries: 'id, date, [date+meal], foodId, sourceId',
+      bodyweight: 'date',
+      settings: 'key',
+    })
+    await v1.open()
+    await v1.table('workouts').add({ id: 'w1', date: '2026-11-13', day: 1, startedAt: 1, endedAt: 2, exercises: [] })
+    await v1.table('settings').put({ key: 'profile', value: { age: 27 } })
+    v1.close()
+
+    db = new PonosDB(name)
+    await db.open()
+    expect(db.verno).toBe(2)
+    expect(await db.workouts.get('w1')).toMatchObject({ date: '2026-11-13' })
+    expect((await db.settings.get('profile'))!.value).toEqual({ age: 27 })
+    await db.dailySteps.put({ date: '2026-11-13', steps: 8000 })
+    expect(await db.dailySteps.count()).toBe(1)
+  })
+})

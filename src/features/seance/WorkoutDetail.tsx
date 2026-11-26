@@ -8,6 +8,7 @@ import { formatDateShort, formatDuration } from '../../domain/dates'
 import { formatThousands } from '../../domain/numbers'
 import { BackButton } from './BackHeader'
 import { formatSet } from './format'
+import { WorkoutKcal } from './WorkoutKcal'
 
 type Props = { id: string; onBack: () => void }
 
@@ -37,8 +38,11 @@ export function WorkoutDetail({ id, onBack }: Props) {
     <Page title={`J${w.day} · ${day?.name ?? ''}`}>
       <BackButton onBack={onBack} />
       <p className="muted mb-4 text-sm">
-        {formatDateShort(w.date, new Date().getFullYear())} · {formatDuration(w.endedAt - w.startedAt)} · {sets} séries · {formatThousands(volume)} kg
+        {formatDateShort(w.date, new Date().getFullYear())} · {formatDuration(w.endedAt - w.startedAt)} · {sets} série{sets > 1 ? 's' : ''} · {formatThousands(volume)} kg
       </p>
+      <div className="card mb-3">
+        <WorkoutKcal durationMs={w.endedAt - w.startedAt} />
+      </div>
       <ul className="space-y-2">
         {w.exercises.map((e, i) => (
           <li key={i} className="card">

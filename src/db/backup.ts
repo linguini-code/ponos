@@ -10,8 +10,8 @@ const LAST_BACKUP_KEY = 'lastBackupAt'
 // ---------- Sauvegarde ----------
 
 export async function exportBackup(db: PonosDB, now: number): Promise<PonosBackup> {
-  return db.transaction('r', [db.workouts, db.draftWorkout, db.exerciseSettings, db.foods, db.diaryEntries, db.bodyweight, db.settings], async () => {
-    const [workouts, draft, exerciseSettings, customFoods, used, diaryEntries, bodyweight, settings] = await Promise.all([
+  return db.transaction('r', [db.workouts, db.draftWorkout, db.exerciseSettings, db.foods, db.diaryEntries, db.bodyweight, db.dailySteps, db.settings], async () => {
+    const [workouts, draft, exerciseSettings, customFoods, used, diaryEntries, bodyweight, dailySteps, settings] = await Promise.all([
       db.workouts.toArray(),
       db.draftWorkout.get('current'),
       db.exerciseSettings.toArray(),
@@ -19,6 +19,7 @@ export async function exportBackup(db: PonosDB, now: number): Promise<PonosBacku
       db.foods.filter((f) => f.source === 'ciqual' && (f.favorite === 1 || f.lastUsedAt > 0)).toArray(),
       db.diaryEntries.toArray(),
       db.bodyweight.toArray(),
+      db.dailySteps.toArray(),
       db.settings.toArray(),
     ])
     return {
@@ -33,6 +34,7 @@ export async function exportBackup(db: PonosDB, now: number): Promise<PonosBacku
         ciqualUsage: used.map(({ id, favorite, lastUsedAt }) => ({ id, favorite, lastUsedAt })),
         diaryEntries,
         bodyweight,
+        dailySteps,
         settings: settings.filter((s) => !INTERNAL_SETTINGS.has(s.key)),
       },
     }
@@ -48,7 +50,13 @@ export async function lastBackupAt(db: PonosDB): Promise<number | undefined> {
 }
 
 export async function hasUserData(db: PonosDB): Promise<boolean> {
-  const counts = await Promise.all([db.workouts.count(), db.diaryEntries.count(), db.bodyweight.count(), db.foods.where('source').equals('custom').count()])
+  const counts = await Promise.all([
+    db.workouts.count(),
+    db.diaryEntries.count(),
+    db.bodyweight.count(),
+    db.dailySteps.count(),
+    db.foods.where('source').equals('custom').count(),
+  ])
   return counts.some((n) => n > 0)
 }
 
@@ -75,8 +83,15 @@ export function summarizeBackup(b: PonosBackup): BackupSummary {
  * Le programme et la table CIQUAL (embarqués) ne sont pas touchés, seulement les favoris/usages.
  */
 export async function restoreBackup(db: PonosDB, b: PonosBackup): Promise<void> {
-  await db.transaction('rw', [db.workouts, db.draftWorkout, db.exerciseSettings, db.foods, db.diaryEntries, db.bodyweight, db.settings], async () => {
-    await Promise.all([db.workouts.clear(), db.draftWorkout.clear(), db.exerciseSettings.clear(), db.diaryEntries.clear(), db.bodyweight.clear()])
+  await db.transaction('rw', [db.workouts, db.draftWorkout, db.exerciseSettings, db.foods, db.diaryEntries, db.bodyweight, db.dailySteps, db.settings], async () => {
+    await Promise.all([
+      db.workouts.clear(),
+      db.draftWorkout.clear(),
+      db.exerciseSettings.clear(),
+      db.diaryEntries.clear(),
+      db.bodyweight.clear(),
+      db.dailySteps.clear(),
+    ])
     await db.foods.where('source').equals('custom').delete()
     await db.foods.filter((f) => f.favorite === 1 || f.lastUsedAt > 0).modify({ favorite: 0, lastUsedAt: 0 })
     const internal = (await db.settings.toArray()).filter((s) => INTERNAL_SETTINGS.has(s.key))
@@ -89,6 +104,7 @@ export async function restoreBackup(db: PonosDB, b: PonosBackup): Promise<void> 
     for (const u of b.data.ciqualUsage) await db.foods.update(u.id, { favorite: u.favorite, lastUsedAt: u.lastUsedAt })
     await db.diaryEntries.bulkPut(b.data.diaryEntries)
     await db.bodyweight.bulkPut(b.data.bodyweight)
+    await db.dailySteps.bulkPut(b.data.dailySteps ?? [])
     await db.settings.bulkPut([...b.data.settings.filter((s) => !INTERNAL_SETTINGS.has(s.key)), ...internal])
     await db.settings.put({ key: LAST_BACKUP_KEY, value: b.exportedAt })
   })

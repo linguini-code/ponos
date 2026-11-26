@@ -1,6 +1,7 @@
 import { Dexie, type EntityTable } from 'dexie'
 import type {
   BodyweightRecord,
+  DailyStepsRecord,
   DiaryEntryRecord,
   DraftWorkoutRecord,
   ExerciseRecord,
@@ -20,6 +21,7 @@ export class PonosDB extends Dexie {
   foods!: EntityTable<FoodRecord, 'id'>
   diaryEntries!: EntityTable<DiaryEntryRecord, 'id'>
   bodyweight!: EntityTable<BodyweightRecord, 'date'>
+  dailySteps!: EntityTable<DailyStepsRecord, 'date'>
   settings!: EntityTable<SettingRecord, 'key'>
 
   constructor(name = 'ponos') {
@@ -37,6 +39,11 @@ export class PonosDB extends Dexie {
       diaryEntries: 'id, date, [date+meal], foodId, sourceId',
       bodyweight: 'date',
       settings: 'key',
+    })
+
+    // v2 : pas saisis chaque jour (nouvelle table, aucune donnée existante à transformer)
+    this.version(2).stores({
+      dailySteps: 'date',
     })
   }
 }

@@ -6,6 +6,7 @@ import type { Program } from '../domain/program'
 import { applyPrototypeImport, exportBackup, hasUserData, lastBackupAt, markBackupDone, planPrototypeImport, restoreBackup, summarizeBackup } from './backup'
 import { parseImportFile, type PrototypeExport } from './backupFormat'
 import { setBodyweight } from './bodyweight'
+import { setSteps } from './steps'
 import { ciqualId, syncCiqual, type CiqualFile } from './ciqual'
 import { addEntry } from './diary'
 import { createCustomFood, toggleFavorite } from './foods'
@@ -22,7 +23,7 @@ const ciqual: CiqualFile = {
   groups: {},
   foods: [['9104', 'Riz blanc, cuit, non salé', 145, 2.9, 31.8, 0.4, '03', 0]],
 }
-const nox = { sex: 'h' as const, age: 27, heightCm: 176, weightKg: 69, activity: 1.55, goal: 'seche' as const, proteinPerKg: 2 }
+const nox = { sex: 'h' as const, age: 27, heightCm: 176, weightKg: 69, goal: 'seche' as const, proteinPerKg: 2 }
 
 async function freshDb() {
   const d = new PonosDB(`test-${newId()}`)
@@ -50,11 +51,21 @@ async function fillData(d: PonosDB) {
   await addEntry(d, { date: '2026-11-20', meal: 'col', food: skyr, grams: 150, now: 3_001 })
   await toggleFavorite(d, riz.id)
   await setBodyweight(d, '2026-11-20', 68.6)
+  await setSteps(d, '2026-11-20', 9500)
   await saveProfile(d, nox)
   await setWorkoutOption(d, 'keepAwake', false)
 }
 
 describe('sauvegarde et restauration', () => {
+  it('restaure une ancienne sauvegarde sans pas', async () => {
+    await fillData(db)
+    const backup = await exportBackup(db, 1)
+    delete backup.data.dailySteps
+    await restoreBackup(db, backup)
+    expect(await db.dailySteps.count()).toBe(0)
+    expect(await db.workouts.count()).toBe(1)
+  })
+
   it('aller-retour complet vers une autre base', async () => {
     expect(await hasUserData(db)).toBe(false)
     await fillData(db)
@@ -79,6 +90,7 @@ describe('sauvegarde et restauration', () => {
       expect(await getProfile(other)).toEqual(nox)
       expect((await getWorkoutOptions(other)).keepAwake).toBe(false)
       expect(await lastBackupAt(other)).toBe(9_999)
+      expect((await other.dailySteps.get('2026-11-20'))!.steps).toBe(9500)
       expect(await other.exercises.count()).toBe(38) // programme intact
       const again = await exportBackup(other, 9_999)
       expect(again.data).toEqual({ ...backup.data, settings: expect.any(Array) })

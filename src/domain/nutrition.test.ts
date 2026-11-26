@@ -40,34 +40,44 @@ describe('totaux', () => {
 })
 
 describe('objectifs', () => {
-  // profil du prototype : homme, 27 ans, 176 cm, 69 kg, activité 1,55, sèche, 2 g/kg
-  const nox: Profile = { sex: 'h', age: 27, heightCm: 176, weightKg: 69, activity: 1.55, goal: 'seche', proteinPerKg: 2 }
+  // profil du prototype : homme, 27 ans, 176 cm, 69 kg, sèche, 2 g/kg
+  const nox: Profile = { sex: 'h', age: 27, heightCm: 176, weightKg: 69, goal: 'seche', proteinPerKg: 2 }
+  const day = { steps: 10_000, workoutDurationsMs: [58 * 60_000] }
 
   it('Mifflin-St Jeor homme / femme', () => {
     expect(mifflinStJeor(nox)).toBe(1660)
     expect(mifflinStJeor({ ...nox, sex: 'f' })).toBe(1494)
   })
 
-  it('calcule l’objectif de sèche et les macros', () => {
+  it('jour sans activité saisie : base sédentaire seule', () => {
     const r = computeTargets(nox)
-    expect(r.bmr).toBe(1660)
-    expect(r.tdee).toBe(2573)
-    expect(r.target).toEqual({ kcal: 2060, protein: 138, fat: 57, carbs: 249 })
-    // les macros retombent sur les calories à quelques kcal près
+    expect(r).toMatchObject({ bmr: 1660, base: 1992, stepsKcal: 0, workoutKcal: 0, stepsEntered: false, tdee: 1992 })
+    expect(r.target.kcal).toBe(1590)
+    expect(r.explanation).toContain('Pas : non saisis (0 kcal)')
+  })
+
+  it('jour avec pas et séance : tout s’additionne', () => {
+    const r = computeTargets(nox, day)
+    expect(r).toMatchObject({ base: 1992, stepsKcal: 252, workoutKcal: 267, stepsEntered: true, tdee: 2511 })
+    expect(r.target).toEqual({ kcal: 2010, protein: 138, fat: 56, carbs: 239 })
     const { protein, carbs, fat } = r.target
     expect(Math.abs(protein * 4 + carbs * 4 + fat * 9 - r.target.kcal)).toBeLessThanOrEqual(10)
-    expect(r.explanation).toHaveLength(6)
+    expect(r.explanation.find((l) => l.startsWith('Dépense du jour'))).toBe('Dépense du jour : 1992 + 252 + 267 = 2511 kcal')
+  })
+
+  it('0 pas saisis compte comme saisi', () => {
+    expect(computeTargets(nox, { steps: 0, workoutDurationsMs: [] }).stepsEntered).toBe(true)
   })
 
   it('maintien et prise de masse', () => {
-    expect(computeTargets({ ...nox, goal: 'maintien' }).target.kcal).toBe(2570)
-    expect(computeTargets({ ...nox, goal: 'prise' }).target.kcal).toBe(2830)
+    expect(computeTargets({ ...nox, goal: 'maintien' }, day).target.kcal).toBe(2510)
+    expect(computeTargets({ ...nox, goal: 'prise' }, day).target.kcal).toBe(2760)
   })
 
   it('respecte un objectif imposé à la main', () => {
-    const r = computeTargets({ ...nox, kcalOverride: 2200 })
+    const r = computeTargets({ ...nox, kcalOverride: 2200 }, day)
     expect(r.overridden).toBe(true)
-    expect(r.goalKcal).toBe(2060)
+    expect(r.goalKcal).toBe(2010)
     expect(r.target.kcal).toBe(2200)
   })
 

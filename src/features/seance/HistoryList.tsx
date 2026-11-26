@@ -31,7 +31,7 @@ export function HistoryList({ onBack, onOpen }: Props) {
                 </span>
                 <span className="muted text-right text-sm tabular-nums">
                   {formatDuration(w.endedAt - w.startedAt)}
-                  <span className="block">{sets} séries</span>
+                  <span className="block">{sets} série{sets > 1 ? 's' : ''}</span>
                 </span>
               </button>
             </li>

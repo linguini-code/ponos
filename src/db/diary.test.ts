@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { normalizeText } from '../domain/nutrition'
 import { addEntry, copyMealFromPreviousDay, deleteEntry, getDayEntries, moveEntry, updateEntryGrams } from './diary'
 import { newId } from './ids'
-import { getTargets, saveProfile } from './profile'
+import { getDayTargets, getProfile, saveProfile } from './profile'
+import { setSteps } from './steps'
 import { PonosDB } from './schema'
 import type { FoodRecord } from './types'
 
@@ -71,10 +72,24 @@ describe('journal', () => {
   })
 })
 
-describe('objectifs', () => {
-  it('aucun objectif sans profil, puis calculés', async () => {
-    expect(await getTargets(db)).toBeUndefined()
-    await saveProfile(db, { sex: 'h', age: 27, heightCm: 176, weightKg: 69, activity: 1.55, goal: 'seche', proteinPerKg: 2 })
-    expect((await getTargets(db))!.target.kcal).toBe(2060)
+describe('objectifs du jour', () => {
+  const nox = { sex: 'h' as const, age: 27, heightCm: 176, weightKg: 69, activity: 1.55, goal: 'seche' as const, proteinPerKg: 2 }
+
+  it('aucun objectif sans profil ; l’ancien facteur d’activité n’est pas gardé', async () => {
+    expect(await getDayTargets(db, '2026-11-20')).toBeUndefined()
+    await saveProfile(db, nox)
+    expect((await getProfile(db))!.activity).toBeUndefined()
+    expect((await getDayTargets(db, '2026-11-20'))!.tdee).toBe(1992)
+  })
+
+  it('ajoute les pas et la séance du jour, pas ceux des autres jours', async () => {
+    await saveProfile(db, nox)
+    await setSteps(db, '2026-11-20', 10_000)
+    await db.workouts.add({ id: 'w', date: '2026-11-20', day: 1, startedAt: 0, endedAt: 58 * 60_000, exercises: [] })
+    await db.workouts.add({ id: 'x', date: '2026-11-21', day: 2, startedAt: 0, endedAt: 3_600_000, exercises: [] })
+    expect(await getDayTargets(db, '2026-11-20')).toMatchObject({ stepsKcal: 252, workoutKcal: 267, tdee: 2511 })
+    expect(await getDayTargets(db, '2026-11-21')).toMatchObject({ stepsKcal: 0, stepsEntered: false, workoutKcal: 276 })
+    await setSteps(db, '2026-11-20', null)
+    expect((await getDayTargets(db, '2026-11-20'))!.stepsEntered).toBe(false)
   })
 })

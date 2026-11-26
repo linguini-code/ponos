@@ -1,6 +1,7 @@
 // Format des fichiers de sauvegarde et reconnaissance des fichiers importés (fonctions pures).
 import type {
   BodyweightRecord,
+  DailyStepsRecord,
   DiaryEntryRecord,
   DraftWorkoutRecord,
   ExerciseSettingsRecord,
@@ -27,6 +28,8 @@ export interface PonosBackup {
     ciqualUsage: Pick<FoodRecord, 'id' | 'favorite' | 'lastUsedAt'>[]
     diaryEntries: DiaryEntryRecord[]
     bodyweight: BodyweightRecord[]
+    /** absent des sauvegardes faites avant l'ajout des pas */
+    dailySteps?: DailyStepsRecord[]
     settings: SettingRecord[]
   }
 }

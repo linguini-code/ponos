@@ -129,6 +129,12 @@ export interface DiaryEntryRecord {
   sourceId?: string
 }
 
+/** Pas d'une journée, saisis à la main. */
+export interface DailyStepsRecord {
+  date: IsoDate
+  steps: number
+}
+
 export interface BodyweightRecord {
   date: IsoDate
   kg: number

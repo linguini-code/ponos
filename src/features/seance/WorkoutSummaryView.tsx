@@ -3,6 +3,7 @@ import type { FinishedWorkout } from '../../db/workouts'
 import { formatDuration } from '../../domain/dates'
 import { formatNumber, formatThousands } from '../../domain/numbers'
 import { RECORD_LABEL } from './format'
+import { WorkoutKcal } from './WorkoutKcal'
 
 type Props = { result: FinishedWorkout; dayName: string | undefined; onClose: () => void }
 
@@ -25,6 +26,9 @@ export function WorkoutSummaryView({ result, dayName, onClose }: Props) {
         ))}
       </dl>
       <p className="muted mb-4 text-xs">Volume = somme charge × reps des séries validées (lest seul pour le poids du corps).</p>
+      <div className="card mb-4">
+        <WorkoutKcal durationMs={summary.durationMs} />
+      </div>
 
       <section className="card mb-6">
         <h2 className="mb-2 font-semibold">Records battus</h2>

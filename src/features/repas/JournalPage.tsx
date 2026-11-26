@@ -5,7 +5,8 @@ import { Sheet } from '../../components/Sheet'
 import { db } from '../../db'
 import { createCustomFood } from '../../db/foods'
 import { addEntry, copyMealFromPreviousDay, deleteEntry, getDayEntries, moveEntry, updateEntryGrams } from '../../db/diary'
-import { getTargets } from '../../db/profile'
+import { getDayTargets } from '../../db/profile'
+import { getSteps } from '../../db/steps'
 import type { DiaryEntryRecord, FoodRecord } from '../../db/types'
 import { addDays, formatDateShort, localIsoDate } from '../../domain/dates'
 import { formatNumber } from '../../domain/numbers'
@@ -16,6 +17,7 @@ import { FavoriteButton } from './FavoriteButton'
 import { FoodSearch } from './FoodSearch'
 import { MealCard } from './MealCard'
 import { QuantityForm } from './QuantityForm'
+import { StepsInput } from './StepsInput'
 
 type Overlay =
   | { kind: 'search'; meal: MealKey }
@@ -37,12 +39,13 @@ export function JournalPage({ onOpenProfile }: { onOpenProfile: () => void }) {
   const [overlay, setOverlay] = useState<Overlay>(null)
 
   const data = useLiveQuery(async () => {
-    const [entries, yesterday, targets] = await Promise.all([
+    const [entries, yesterday, targets, steps] = await Promise.all([
       getDayEntries(db, date),
       db.diaryEntries.where('date').equals(addDays(date, -1)).toArray(),
-      getTargets(db),
+      getDayTargets(db, date),
+      getSteps(db, date),
     ])
-    return { entries, yesterdayMeals: new Set(yesterday.map((e) => e.meal)), targets }
+    return { entries, yesterdayMeals: new Set(yesterday.map((e) => e.meal)), targets, steps }
   }, [date])
 
   const totals = data ? dayTotals(data.entries) : null
@@ -68,7 +71,9 @@ export function JournalPage({ onOpenProfile }: { onOpenProfile: () => void }) {
 
       {data && totals && (
         <div className="space-y-3">
-          <DaySummary total={totals.total} targets={data.targets} onSetupProfile={onOpenProfile} />
+          <DaySummary total={totals.total} targets={data.targets} onSetupProfile={onOpenProfile}>
+            <StepsInput date={date} steps={data.steps} kcal={data.targets?.stepsKcal} />
+          </DaySummary>
           {MEALS.map((m) => (
             <MealCard
               key={m.id}

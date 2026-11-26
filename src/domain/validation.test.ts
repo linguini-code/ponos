@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { hasErrors, kcalConsistencyWarning, validateCustomFood, validateProfile } from './validation'
 
-const nox = { sex: 'h' as const, age: 27, heightCm: 176, weightKg: 69, activity: 1.55, goal: 'seche' as const, proteinPerKg: 2 }
+const nox = { sex: 'h' as const, age: 27, heightCm: 176, weightKg: 69, goal: 'seche' as const, proteinPerKg: 2 }
 
 describe('validateProfile', () => {
   it('accepte un profil complet', () => {
@@ -11,7 +11,7 @@ describe('validateProfile', () => {
   })
   it('signale chaque champ invalide', () => {
     const e = validateProfile({ age: 5, heightCm: 300, weightKg: Number.NaN, proteinPerKg: 5, kcalOverride: 300 })
-    expect(Object.keys(e).sort()).toEqual(['activity', 'age', 'goal', 'heightCm', 'kcalOverride', 'proteinPerKg', 'sex', 'weightKg'])
+    expect(Object.keys(e).sort()).toEqual(['age', 'goal', 'heightCm', 'kcalOverride', 'proteinPerKg', 'sex', 'weightKg'])
   })
 })
 

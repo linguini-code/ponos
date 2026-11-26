@@ -101,7 +101,13 @@ Utilisateur unique. Pas de compte, pas de serveur, pas d'IA payante. Données su
 - Nouvel objectif proposé selon mon but (sèche / maintien / prise de masse), à accepter ou non. Graphique : poids brut, tendance, dépense estimée.
 
 ### 4.8 Profil
-- Sexe, âge, taille, poids, niveau d'activité, objectif, protéines en g/kg → calcul initial (Mifflin-St Jeor).
+- Sexe, âge, taille, poids, objectif, protéines en g/kg → métabolisme de base (Mifflin-St Jeor).
+
+### 4.9 Dépense du jour : pas et séances (ajout V1.1)
+- Plus de facteur d'activité fixe : **dépense du jour = métabolisme de base × 1,2 (base sédentaire) + kcal des pas + kcal des séances du jour**, puis ajustement selon l'objectif (sèche / maintien / prise) et répartition des macros. L'objectif change donc chaque jour.
+- **Pas** saisis à la main dans le journal (une app web ne peut pas lire Apple Santé / Google Fit). kcal nettes = pas × (0,415 × taille) en km × 0,5 kcal/kg/km × poids. Non saisis = 0.
+- **Séance** : kcal nettes = (5 − 1) MET × poids × durée (h), durée plafonnée à 3 h ; affichées en fin de séance et dans l'historique, comptées le jour de la séance.
+- Le détail du calcul est affiché dans le résumé du journal.
 
 ---
 
@@ -122,6 +128,7 @@ Utilisateur unique. Pas de compte, pas de serveur, pas d'IA payante. Données su
 
 ## 7. Feuille de route
 - **V1 — Remplacer le prototype** : PWA hors ligne, programme, séance complète, chrono par exercice mémorisé + alertes, journal avec CIQUAL + aliments perso, profil, export/import, import des données du prototype.
+- **V1.1 — Ajouts demandés** : dépense du jour avec pas et kcal des séances (4.9), description de repas sans IA (4.10).
 - **V2 — Nutrition avancée** : scan code-barres (Open Food Facts), recettes et favoris, objectifs entraînement/repos, volume hebdomadaire par muscle, progrès par exercice.
 - **V3 — Planification et adaptation** : liste d'ingrédients et idées de repas, planning de la semaine et liste de courses, poids lissé et dépense adaptative. Option : notifications push écran verrouillé via un service gratuit, si besoin réel.
 

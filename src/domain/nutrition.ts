@@ -1,4 +1,5 @@
 // Nutrition : valeurs d'une portion, totaux, objectifs (Mifflin-St Jeor).
+import { MAX_WORKOUT_MS, SEDENTARY_FACTOR, stepsKcal, stepsKm, WORKOUT_MET, workoutKcal } from './expenditure'
 
 export interface Nutrients {
   kcal: number
@@ -50,14 +51,6 @@ export function remaining(target: Nutrients, consumed: Nutrients): Nutrients {
 export type Sex = 'h' | 'f'
 export type Goal = 'seche' | 'maintien' | 'prise'
 
-export const ACTIVITY_LEVELS = [
-  { factor: 1.2, label: 'Sédentaire' },
-  { factor: 1.375, label: 'Légèrement actif (1–3 séances/sem.)' },
-  { factor: 1.55, label: 'Actif (3–5 séances/sem.)' },
-  { factor: 1.725, label: 'Très actif (6–7 séances/sem.)' },
-  { factor: 1.9, label: 'Extrêmement actif (travail physique + sport)' },
-] as const
-
 /** Ajustement des calories selon le but, en part de la dépense. */
 export const GOAL_ADJUSTMENT: Record<Goal, { ratio: number; label: string }> = {
   seche: { ratio: -0.2, label: 'Sèche (−20 %)' },
@@ -73,8 +66,8 @@ export interface Profile {
   age: number
   heightCm: number
   weightKg: number
-  /** facteur d'activité (1,2 à 1,9) */
-  activity: number
+  /** ancien facteur d'activité fixe : n'est plus utilisé (dépense calculée chaque jour) */
+  activity?: number
   goal: Goal
   /** protéines en g par kg de poids du corps */
   proteinPerKg: number
@@ -82,8 +75,22 @@ export interface Profile {
   kcalOverride?: number
 }
 
+/** Activité d'un jour : pas saisis (null = pas encore saisis) et séances terminées. */
+export interface DayActivity {
+  steps: number | null
+  workoutDurationsMs: number[]
+}
+
+export const NO_ACTIVITY: DayActivity = { steps: null, workoutDurationsMs: [] }
+
 export interface TargetBreakdown {
   bmr: number
+  /** base sédentaire : MB × 1,2 */
+  base: number
+  stepsKcal: number
+  workoutKcal: number
+  stepsEntered: boolean
+  /** dépense totale du jour = base + pas + séances */
   tdee: number
   goalKcal: number
   overridden: boolean
@@ -100,12 +107,17 @@ export function mifflinStJeor(p: Pick<Profile, 'sex' | 'age' | 'heightCm' | 'wei
 const round10 = (x: number) => Math.round(x / 10) * 10
 
 /**
- * Objectif du jour : MB (Mifflin-St Jeor) × activité, ajusté selon le but, arrondi à 10 kcal.
+ * Objectif du jour : dépense = MB (Mifflin-St Jeor) × 1,2 + pas + séances du jour,
+ * ajustée selon le but et arrondie à 10 kcal.
  * Protéines = g/kg × poids ; lipides = 25 % des calories ; glucides = le reste.
  */
-export function computeTargets(p: Profile): TargetBreakdown {
+export function computeTargets(p: Profile, day: DayActivity = NO_ACTIVITY): TargetBreakdown {
   const bmr = Math.round(mifflinStJeor(p))
-  const tdee = Math.round(bmr * p.activity)
+  const base = Math.round(bmr * SEDENTARY_FACTOR)
+  const steps = day.steps ?? 0
+  const sKcal = stepsKcal(steps, p.weightKg, p.heightCm)
+  const wKcal = day.workoutDurationsMs.reduce((sum, d) => sum + workoutKcal(d, p.weightKg), 0)
+  const tdee = base + sKcal + wKcal
   const goal = GOAL_ADJUSTMENT[p.goal]
   const computed = round10(tdee * (1 + goal.ratio))
   const overridden = !!p.kcalOverride && p.kcalOverride > 0
@@ -115,19 +127,40 @@ export function computeTargets(p: Profile): TargetBreakdown {
   const fat = Math.round((kcal * FAT_SHARE) / 9)
   const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4))
 
+  const fr = (x: number) => String(x).replace('.', ',')
   const sexTerm = p.sex === 'h' ? '+ 5' : '− 161'
+  const km = stepsKm(steps, p.heightCm)
+  const totalMin = Math.round(day.workoutDurationsMs.reduce((a, b) => a + Math.min(b, MAX_WORKOUT_MS), 0) / 60_000)
   const explanation = [
-    `Métabolisme de base (Mifflin-St Jeor) : 10 × ${p.weightKg} + 6,25 × ${p.heightCm} − 5 × ${p.age} ${sexTerm} = ${bmr} kcal`,
-    `Dépense estimée : ${bmr} × ${String(p.activity).replace('.', ',')} = ${tdee} kcal`,
+    `Métabolisme de base (Mifflin-St Jeor) : 10 × ${fr(p.weightKg)} + 6,25 × ${fr(p.heightCm)} − 5 × ${p.age} ${sexTerm} = ${bmr} kcal`,
+    `Base sédentaire : ${bmr} × 1,2 = ${base} kcal`,
+    day.steps === null
+      ? 'Pas : non saisis (0 kcal)'
+      : `Pas : ${steps.toLocaleString('fr-FR')} pas ≈ ${fr(Math.round(km * 10) / 10)} km × 0,5 × ${fr(p.weightKg)} kg = ${sKcal} kcal`,
+    day.workoutDurationsMs.length === 0
+      ? 'Séance : aucune ce jour-là'
+      : `Séance${day.workoutDurationsMs.length > 1 ? 's' : ''} : (${WORKOUT_MET} − 1) MET × ${fr(p.weightKg)} kg × ${totalMin} min = ${wKcal} kcal`,
+    `Dépense du jour : ${base} + ${sKcal} + ${wKcal} = ${tdee} kcal`,
     overridden
       ? `Objectif imposé à la main : ${kcal} kcal (calcul : ${computed} kcal)`
-      : `${goal.label} : ${tdee} × ${String(1 + goal.ratio).replace('.', ',')} ≈ ${kcal} kcal`,
-    `Protéines : ${String(p.proteinPerKg).replace('.', ',')} g/kg × ${p.weightKg} kg = ${protein} g`,
+      : `${goal.label} : ${tdee} × ${fr(1 + goal.ratio)} ≈ ${kcal} kcal`,
+    `Protéines : ${fr(p.proteinPerKg)} g/kg × ${fr(p.weightKg)} kg = ${protein} g`,
     `Lipides : ${FAT_SHARE * 100} % des calories = ${fat} g`,
     `Glucides : le reste = ${carbs} g`,
   ]
 
-  return { bmr, tdee, goalKcal: computed, overridden, target: { kcal, protein, carbs, fat }, explanation }
+  return {
+    bmr,
+    base,
+    stepsKcal: sKcal,
+    workoutKcal: wKcal,
+    stepsEntered: day.steps !== null,
+    tdee,
+    goalKcal: computed,
+    overridden,
+    target: { kcal, protein, carbs, fat },
+    explanation,
+  }
 }
 
 // ---------- Recherche ----------
