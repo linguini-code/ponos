@@ -109,6 +109,14 @@ Utilisateur unique. Pas de compte, pas de serveur, pas d'IA payante. Données su
 - **Séance** : kcal nettes = (5 − 1) MET × poids × durée (h), durée plafonnée à 3 h ; affichées en fin de séance et dans l'historique, comptées le jour de la séance.
 - Le détail du calcul est affiché dans le résumé du journal.
 
+### 4.10 Décrire le repas, sans IA (ajout V1.1)
+- Dans l'ajout d'aliments : « Décrire le repas ». Texte libre avec quantités, ex. « 200 g riz cuit, 150 g blanc de poulet, 1 c. à soupe d'huile, 2 oeufs ».
+- Découpage par virgules, retours à la ligne, « + », et « et » / « avec » suivis d'une quantité. Quantités en tête ou en fin de ligne, en chiffres, fractions ou lettres.
+- Unités : g, kg, ml, cl, l (1 ml ≈ 1 g), c. à soupe 15 g, c. à café 5 g, verre 200 g, bol 300 g, tasse 250 g, poignée 30 g, tranche (selon l'aliment), portion / pot (portion de l'aliment perso). Pièces sans unité : portion de l'aliment perso, sinon table de poids moyens (œuf 50 g, banane 120 g…).
+- Chaque aliment est cherché dans CIQUAL + aliments perso (même recherche que le journal, formes transformées non demandées pénalisées). Chaque ligne affiche l'aliment retenu (5 alternatives ou recherche), le poids modifiable, kcal et P/G/L ; total du repas ; lignes incomplètes signalées et ignorées.
+- Ajout au journal : une entrée par aliment, modifiable ensuite comme les autres.
+- Pas d'IA ni de réseau : il faut nommer les aliments ; un plat composé se crée plutôt en aliment perso.
+
 ---
 
 ## 5. Données

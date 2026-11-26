@@ -13,6 +13,7 @@ import { formatNumber } from '../../domain/numbers'
 import { dayTotals, MEALS, scaleNutrients, type MealKey } from '../../domain/nutrition'
 import { CustomFoodForm } from './CustomFoodForm'
 import { DaySummary } from './DaySummary'
+import { DescribeMeal } from './DescribeMeal'
 import { FavoriteButton } from './FavoriteButton'
 import { FoodSearch } from './FoodSearch'
 import { MealCard } from './MealCard'
@@ -24,6 +25,7 @@ type Overlay =
   | { kind: 'quantity'; meal: MealKey; food: FoodRecord }
   | { kind: 'edit'; entry: DiaryEntryRecord }
   | { kind: 'create'; meal: MealKey; name: string }
+  | { kind: 'describe'; meal: MealKey }
   | null
 
 function dateLabel(date: string, today: string): string {
@@ -91,10 +93,19 @@ export function JournalPage({ onOpenProfile }: { onOpenProfile: () => void }) {
 
       {overlay?.kind === 'search' && (
         <Sheet title={`Ajouter · ${MEALS.find((m) => m.id === overlay.meal)!.label}`} onClose={close}>
+          <button type="button" className="btn-secondary mb-3 w-full" onClick={() => setOverlay({ kind: 'describe', meal: overlay.meal })}>
+            ✎ Décrire le repas (calcul automatique)
+          </button>
           <FoodSearch
             onPick={(food) => setOverlay({ kind: 'quantity', meal: overlay.meal, food })}
             onCreate={(name) => setOverlay({ kind: 'create', meal: overlay.meal, name })}
           />
+        </Sheet>
+      )}
+
+      {overlay?.kind === 'describe' && (
+        <Sheet title="Décrire le repas" onClose={() => setOverlay({ kind: 'search', meal: overlay.meal })}>
+          <DescribeMeal date={date} meal={overlay.meal} onDone={close} />
         </Sheet>
       )}
 
